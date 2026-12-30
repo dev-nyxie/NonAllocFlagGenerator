@@ -1,11 +1,11 @@
 {
   "name": "kbluepurple.unity.nonallocflaggenerator",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "displayName": "NonAllocFlagGenerator",
   "description": "A Unity Source Generator that generates a flag enum for non-allocating methods.",
-  "documentationUrl": "https://github.com/KBluePurple/NonAllocFlagGenerator",
+  "documentationUrl": "https://github.com/dev-nyxie/NonAllocFlagGenerator",
   "author": {
     "name": "AchromaticDev",
-    "url": "https://github.com/KBluePurple"
+    "url": "https://github.com/dev-nyxie"
   }
 }

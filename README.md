@@ -15,12 +15,12 @@ An efficient solution for flag checking in C# and Unity
 ---
 1. Open the terminal in your IDE
 2. Run the following command to install the package:  
-   `dotnet add package NonAllocFlagGenerator --version 1.3.1`
+   `dotnet add package NonAllocFlagGenerator --version 1.5.0`
 
 ### Unity Package Manager
 1. Open the Package Manager in Unity (Window > Package Manager)
 2. Add the NonAllocFlagGenerator package using the following Git URL:  
-  `https://github.com/KBluePurple/NonAllocFlagGenerator.git?path=/Plugins#master`
+  `https://github.com/dev-nyxie/NonAllocFlagGenerator.git?path=/Plugins#master`
 
 ## How It Works
 NonAllocFlagGenerator uses C# Source Generators to automatically generate efficient extension methods for enums marked with the [Flags] attribute. Here's a detailed breakdown of the process:
@@ -35,6 +35,14 @@ NonAllocFlagGenerator uses C# Source Generators to automatically generate effici
    - You get IDE support like IntelliSense for the generated methods
 
 4. **Zero Allocation Design**: The generated extension methods use bitwise operations instead of boxing/unboxing, ensuring that no garbage is generated during flag checks.
+
+## Generated members
+For each `[Flags]` enum that is `public` or `internal` (including nested ones):
+- `HasFlagNonAlloc(flag)` - every bit of `flag` is set
+- `HasAnyFlag(flags)` - at least one bit of `flags` is set
+
+Enums marked `[Obsolete]` (directly or through a containing type) get `[Obsolete]` methods with the same message.
+Private/protected enums and enums nested in a generic type are skipped.
 
 ## Usage Example
 ```cs
@@ -67,10 +75,10 @@ Apply NonAllocFlagGenerator to your project today and experience efficient flag 
 
 ## Star History
 
-<a href="https://www.star-history.com/#KBluePurple/NonAllocFlagGenerator&Date">
+<a href="https://www.star-history.com/#dev-nyxie/NonAllocFlagGenerator&Date">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=KBluePurple/NonAllocFlagGenerator&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=KBluePurple/NonAllocFlagGenerator&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=KBluePurple/NonAllocFlagGenerator&type=Date" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=dev-nyxie/NonAllocFlagGenerator&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=dev-nyxie/NonAllocFlagGenerator&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=dev-nyxie/NonAllocFlagGenerator&type=Date" />
  </picture>
 </a>
